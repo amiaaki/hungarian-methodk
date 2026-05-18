@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hungarian Method by K</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Hungarian Method</h1>
+        <p1>Introduction of Quantitative Methods: Assignment Problem
+        </p1>
+        <nav>
+            <a href="#matrix-editor">Variable Matrix</a> |
+            <a href="#cost-matrix">Cost Matrix</a> |
+            <a href="#row-reduction">Row Reduction</a> |
+            <a href="#column-reduction">Column Reduction</a> |
+            <a href="#optimality-check">Optimality Check</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+
+    <section id="matrix-editor" class="matrix-editor">
+        <div class="section-header">
+            <h2>Variable Matrix</h2>
+            <button class="help-btn" type="button" aria-label="Show help">?</button>
+        </div>
+        <div class="help-content" style="display:none;">
+            <p><strong>How it's computed:</strong> Enter your profit or cost values in the matrix. The Variable Matrix is the input data for the Hungarian Method algorithm. Each cell represents the profit or cost value for assigning a task to a resource.</p>
+        </div>
+        <p2>Use the controls below to add rows and columns, and enter labels for each variable.</p2>
+        <div class="controls">
+            <button id="addMaxBtn" type="button">Update Maximum</button>
+            <button id="addMinBtn" type="button">Update Minimum</button>
+            <div id="maxDisplay" style="display:none;">Maximum value: <span id="maxValue">No numbers</span></div>
+            <div id="minDisplay" style="display:none;">Minimum value: <span id="minValue">No numbers</span></div>
+
+        </div>
+        <div id="tableWrapper"></div>
+        <div class="matrix-actions">
+            <div class="row-controls controls">
+                <button id="addRowBtn" type="button">Add Row</button>
+                <button id="removeRowBtn" type="button">Remove Row</button>
+            </div>
+            <div class="col-controls controls">
+                <button id="addColBtn" type="button">Add Column</button>
+                <button id="removeColBtn" type="button">Remove Column</button>
+            </div>
+        </div>
+    </section>
+    <section id="cost-matrix" class="cost-matrix">
+        <div class="section-header">
+            <h2>Cost Matrix</h2>
+            <button class="help-btn" type="button" aria-label="Show help">?</button>
+        </div>
+        <div class="help-content" style="display:none;">
+            <p><strong>How it's computed:</strong> For maximization: subtract each value from the maximum value in your data. For minimization: use the original values as-is. This converts profit/cost values into a standard format for the algorithm. For example: Max = 6 so 6 - VARIABLE VALUES</p>
+        </div>
+        <p> To get the Cost Matrix, all variables will be subtracted from the maximum/minimum value in their respective rows.</p>
+        <div id="costTableWrapper"></div>
+    </section>
+    <section id="row-reduction" class="row-reduction">
+        <div class="section-header">
+            <h2>Row Reduction</h2>
+            <button class="help-btn" type="button" aria-label="Show help">?</button>
+        </div>
+        <div class="help-content" style="display:none;">
+            <p><strong>How it's computed:</strong> For each row, find the minimum value and subtract it from all cells in that row. This step ensures that each row has at least one zero, which is required for the Hungarian Method.</p>
+        </div>
+        <p>Getting the output of Row Reduction, simply gather the max/min value of each row and subtract it from all values in that row.</p>
+        <div id="rowReductionTableWrapper"></div>
+    </section>
+    <section id="column-reduction" class="column-reduction">
+        <div class="section-header">
+            <h2>Column Reduction</h2>
+            <button class="help-btn" type="button" aria-label="Show help">?</button>
+        </div>
+        <div class="help-content" style="display:none;">
+            <p><strong>How it's computed:</strong> For each column, find the minimum value and subtract it from all cells in that column. This creates additional zeros in the matrix, bringing us closer to finding an optimal assignment.</p>
+        </div>
+        <p>Applies the same thing with Row Reduction, but for columns.</p>
+        <div id="columnReductionTableWrapper"></div>    
+    </section>
+    <section id="optimality-check" class="optimality-check">
+        <div class="section-header">
+            <h2>Optimality Check</h2>
+            <button class="help-btn" type="button" aria-label="Show help">?</button>
+        </div>
+        <div class="help-content" style="display:none;">
+            <p><strong>How it's computed:</strong> The algorithm identifies independent zeros (zeros that are not in the same row or column). If the number of independent zeros equals the matrix size, an optimal assignment is found. Otherwise, further reduction steps are needed. Look back to your given once more and compare it with your current solution to see the value of where the 0 values are located.</p>
+        </div>
+        <p>By identifying the independent zeros in the matrix, we can determine if the current solution is optimal.</p>
+        <div id="independentZeroTableWrapper"></div>
+    </section>
+    
+
+    </main>
+
+    <script src="function.js"></script>
+
+</body>
+</html>
